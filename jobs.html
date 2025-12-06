@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CraftLand — Jobs</title>
+
+  <!-- ===========================
+       CORE STYLES
+  ============================ -->
+  <style>
+  :root{
+    --bg-dark:#000000;
+    --bg-card:#0f0f15;
+    --glass:rgba(255,255,255,0.06);
+    --border-glass:rgba(255,255,255,0.18);
+    --text:#ffffff;
+    --muted:#b6c2cc;
+    --primary:#00aaff;
+    --primary-700:#0088cc;
+    --secondary:#ffcc00;
+    --accent:#00ffcc;
+    --danger:#ff4655;
+    --success:#29c76f;
+    --neon:0 0 12px rgba(0,170,255,0.9), 0 0 24px rgba(0,170,255,0.35);
+    --gold-neon:0 0 12px rgba(255,204,0,0.9), 0 0 24px rgba(255,204,0,0.35);
+    --shadow:0 10px 30px rgba(0,0,0,0.4);
+    --radius-10:10px;
+    --radius-20:20px;
+    --radius-30:30px;
+  }
+
+  *{box-sizing:border-box}
+  html, body {height:100%}
+  body{
+    font-family: Tahoma, sans-serif;
+    background: radial-gradient(1200px 600px at 10% 10%, #001527 0%, #000912 35%, #000000 100%);
+    color: var(--text);
+    margin:0;
+    overflow-x:hidden;
+  }
+
+  a{color:#cfe9ff; text-decoration:none}
+  a:hover{color:#fff}
+
+  /* ===========================
+     BACKGROUND CL + REVEAL
+  ============================ */
+  .background-stage{
+    position: fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .background-cl-wrap{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    filter:drop-shadow(0 0 18px rgba(0,170,255,0.25));
+  }
+  .background-cl{
+    font-size: 22vw;
+    line-height:1;
+    font-weight:900;
+    letter-spacing:.02em;
+    color: rgba(0,170,255,0.10);
+    animation: clRotate 20s linear infinite;
+    position:relative;
+  }
+  .background-cl::before,
+  .background-cl::after{
+    content:"CL";
+    position:absolute; left:0; top:0;
+    color: rgba(0,170,255,0.12);
+  }
+  .background-cl::before{
+    clip-path: polygon(0% 0%, 60% 0%, 60% 100%, 0% 100%);
+    animation: clShardLeft 8s ease-in-out infinite;
+  }
+  .background-cl::after{
+    clip-path: polygon(40% 0%, 100% 0%, 100% 100%, 40% 100%);
+    animation: clShardRight 8s ease-in-out infinite;
+  }
+
+  .craftland-reveal{
+    position:absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 900;
+    font-size: clamp(28px, 5vw, 120px);
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.08);
+    text-transform: uppercase;
+    animation: revealCraft 6s ease 1s forwards;
+    opacity:0; filter: blur(8px);
+  }
+
+  @keyframes clRotate{
+    from{ transform:translate(-50%,-50%) rotate(0deg); }
+    to{ transform:translate(-50%,-50%) rotate(360deg); }
+  }
+  @keyframes clShardLeft{
+    0%{ transform: translate(0,0) rotate(0deg); }
+    50%{ transform: translate(-4vw, 1vw) rotate(-12deg); }
+    100%{ transform: translate(0,0) rotate(0deg); }
+  }
+  @keyframes clShardRight{
+    0%{ transform: translate(0,0) rotate(0deg); }
+    50%{ transform: translate(4vw, -1vw) rotate(12deg); }
+    100%{ transform: translate(0,0) rotate(0deg); }
+  }
+  @keyframes revealCraft{
+    0%{opacity:0; transform:translateX(-50%) scale(0.9); filter:blur(10px);}
+    100%{opacity:1; transform:translateX(-50%) scale(1); filter:blur(0px); color:#ffffff; text-shadow: var(--neon);}
+  }
+
+  /* ===========================
+     NAVBAR
+  ============================ */
+  .nav{
+    position: sticky;
+    top:0;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.35);
+    border-bottom: 1px solid var(--border-glass);
+    z-index: 10;
+  }
+  .nav-inner{
+    max-width: 1200px; margin:0 auto;
+    padding: 10px 16px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand .logo{
+    width:36px; height:36px; border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, #00aaff 10%, #004a77 45%, #001b2b 80%);
+    box-shadow: var(--neon);
+  }
+  .brand .title{ font-weight:800; letter-spacing:.06em; }
+  .nav-links{ display:flex; gap:16px; }
+  .nav-links a{
+    color: var(--muted); padding:8px 12px; border-radius:8px;
+    transition: all .25s ease;
+  }
+  .nav-links a:hover{ color:#fff; background: var(--glass); }
+
+  /* ===========================
+     HERO
+  ============================ */
+  .hero{
+    position:relative;
+    max-width: 1200px;
+    margin: 20px auto 30px auto;
+    padding: 40px 16px 20px 16px;
+    text-align:center;
+  }
+  .hero h1{
+    font-size: clamp(28px, 5vw, 88px);
+    margin:0;
+    color:#fff; text-shadow: var(--neon);
+  }
+  .hero p{
+    color: var(--muted);
+    max-width: 800px; margin: 16px auto 24px auto;
+  }
+  .badges{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+  }
+  .badge{
+    padding:8px 12px;
+    border-radius:999px;
+    background: var(--glass);
+    border:1px solid var(--border-glass);
+    color:#cfe9ff;
+    font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    transition: all .25s ease;
+  }
+  .badge:hover{ background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+
+  /* ===========================
+     JOBS SLIDER
+  ============================ */
+  .section{ max-width:1200px; margin: 10px auto; padding: 0 16px; }
+  .section h2{
+    font-size: clamp(22px, 3.3vw, 42px);
+    margin: 0 0 10px 0; color:#fff;
+  }
+  .section .sub{ color: var(--muted); margin-bottom: 18px; }
+
+  .job-slider{
+    position: relative;
+    max-width: 950px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: var(--radius-20);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow), var(--neon);
+  }
+  .slider-track{
+    display:flex;
+    transition: transform .6s ease;
+  }
+
+  .job-card{
+    min-width: 100%;
+    padding: 24px;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:18px; align-items:center;
+  }
+  .job-card .left{
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-20);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .job-title{
+    font-size: 28px; font-weight:800;
+    color: var(--secondary); text-shadow: var(--gold-neon);
+    margin:0 0 8px 0;
+  }
+  .job-playtime{
+    font-size: 18px; color:#ffe899;
+  }
+  .job-requirements{
+    margin-top: 12px;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:8px;
+  }
+  .req{
+    padding:8px 10px; border-radius:8px;
+    background: rgba(255,204,0,0.08);
+    border: 1px dashed rgba(255,204,0,0.35);
+    color:#ffe8ae; display:flex; gap:8px; align-items:center;
+  }
+  .req .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: #ffcc00; box-shadow: 0 0 8px #ffcc00;
+  }
+
+  .right{
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .preview{
+    background: linear-gradient(160deg, #081018, #0f1924);
+    border-radius: var(--radius-20);
+    border: 1px solid var(--border-glass);
+    height: 220px; box-shadow: var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  .preview::before{
+    content: attr(data-label);
+    position:absolute; top:14px; right:-18px;
+    transform: rotate(35deg);
+    font-weight:900; font-size: 60px;
+    color: rgba(255,255,255,0.06);
+  }
+  .apply-row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{
+    border:none; cursor:pointer;
+    padding:12px 18px;
+    border-radius: 10px; font-weight:700; transition:all .25s ease;
+  }
+  .btn-primary{ background:var(--secondary); color:#1b1500; box-shadow: var(--gold-neon); }
+  .btn-primary:hover{ background:#ffd84d; transform: translateY(-2px); }
+  .btn-ghost{
+    background:var(--glass); border:1px solid var(--border-glass); color:#fff;
+  }
+  .btn-ghost:hover{ background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+
+  .ctrl{
+    width:42px; height:42px; border-radius:999px;
+    border:none; cursor:pointer;
+    background: rgba(255,255,255,0.10);
+    color:#fff; font-size:20px;
+    transition: all .25s ease; backdrop-filter: blur(6px);
+  }
+  .ctrl:hover{ background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+  .slider-controls{
+    display:flex; justify-content:center; align-items:center; gap:10px;
+    padding: 14px;
+  }
+  .dots{ display:flex; gap:8px; align-items:center; justify-content:center; }
+  .dot{
+    width:10px; height:10px; border-radius:50%;
+    background: rgba(255,255,255,0.25);
+    transition: all .25s ease;
+  }
+  .dot.active{ background: var(--secondary); box-shadow: var(--gold-neon); transform: scale(1.3); }
+
+  /* ===========================
+     IP REVEAL + COPY
+  ============================ */
+  .ip-wrap{
+    margin: 18px auto 0 auto;
+    max-width: 950px; text-align:center;
+  }
+  .ip-toggle{
+    display:inline-block;
+    padding:10px 16px;
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px; cursor:pointer; color:#fff;
+    transition: all .25s ease;
+  }
+  .ip-toggle:hover{ background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+  .ip-panel{
+    max-height:0; overflow:hidden;
+    transition: max-height .4s ease, padding .4s ease;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px; margin-top: 10px;
+    padding: 0 12px;
+  }
+  .ip-panel.open{
+    max-height: 160px; padding: 12px;
+  }
+  .ip-line{
+    font-family: monospace;
+    background:#09131d; border:1px dashed rgba(255,255,255,0.2);
+    padding:8px 10px; border-radius:8px;
+    display:flex; gap:10px; align-items:center; justify-content:center;
+  }
+  .copy-btn{
+    padding:8px 14px; border-radius:8px; border:none; cursor:pointer;
+    background: var(--primary); color:#001b2b; box-shadow: var(--neon); font-weight:700;
+  }
+  .copy-btn:hover{ background: var(--primary-700); }
+
+  /* ===========================
+     EXTRA CONTENT (GRID)
+  ============================ */
+  .sep{
+    height:2px;
+    background: linear-gradient(90deg, transparent, rgba(0,170,255,0.6), transparent);
+    box-shadow: var(--neon);
+    margin: 22px 0;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap:16px;
+  }
+  .card{
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-20);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h3{ margin: 0 0 8px 0; color:#fff; font-size:20px; }
+  .card p{ color: var(--muted); }
+
+  /* ===========================
+     FAQ
+  ============================ */
+  .faq{
+    max-width:900px; margin: 0 auto;
+  }
+  .faq-item{
+    border-bottom: 1px solid var(--border-glass);
+    padding: 12px 0;
+  }
+  .faq-q{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; cursor:pointer;
+  }
+  .faq-q h4{ margin:0; font-size:18px; }
+  .faq-a{
+    max-height:0; overflow:hidden; opacity:0;
+    transition: max-height .4s ease, opacity .4s ease;
+    color: var(--muted);
+  }
+  .faq-item.open .faq-a{ max-height: 300px; opacity:1; padding-top:8px; }
+
+  /* ===========================
+     FOOTER
+  ============================ */
+  .footer{
+    margin-top: 40px;
+    padding: 40px 16px;
+    border-top: 1px solid var(--border-glass);
+    background: rgba(255,255,255,0.03);
+  }
+  .footer-inner{
+    max-width: 1200px; margin: 0 auto;
+    display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:20px;
+  }
+  .copy{ text-align:center; margin-top:20px; color: var(--muted); }
+
+  /* ===========================
+     RESPONSIVE
+  ============================ */
+  @media (max-width: 980px){
+    .job-card{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px){
+    .grid{ grid-template-columns: 1fr; }
+    .nav-links{ display:none; }
+  }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background stage -->
+  <div class="background-stage" aria-hidden="true">
+    <div class="background-cl-wrap">
+      <div class="background-cl">CL</div>
+    </div>
+    <div class="craftland-reveal">CRAFT LAND</div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title">CraftLand</div>
+      </div>
+      <div class="nav-links">
+        <a href="#hero">خانه</a>
+        <a href="#jobs">شغل‌ها</a>
+        <a href="#more">اطلاعات</a>
+        <a href="#faq">سوالات</a>
+        <a href="#contact">تماس</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <h1>Jobs</h1>
+    <p>Explore different jobs and their playtime requirements. Use left/right arrows to navigate. Click apply to proceed via Discord.</p>
+    <div class="badges">
+      <div class="badge">playtime tracking</div>
+      <div class="badge">role hierarchy</div>
+      <div class="badge">discord apply</div>
+      <div class="badge">animated ui</div>
+    </div>
+  </section>
+
+  <!-- JOBS SLIDER -->
+  <section class="section" id="jobs">
+    <h2>Role selection</h2>
+    <p class="sub">Navigate between roles. Requirements are listed under each job. All job titles and details are in English, as requested.</p>
+
+    <div class="job-slider" aria-label="Jobs Slider">
+      <div class="slider-track" id="jobTrack">
+
+        <!-- Job 1: Police -->
+        <div class="job-card" aria-label="Police">
+          <div class="left">
+            <div class="job-title">Police</div>
+            <div class="job-playtime">Playtime: 30 hours</div>
+            <div class="job-requirements">
+              <div class="req"><span class="dot"></span> Basic law knowledge</div>
+              <div class="req"><span class="dot"></span> Server rules compliance</div>
+              <div class="req"><span class="dot"></span> Radio discipline</div>
+              <div class="req"><span class="dot"></span> Clean record</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="preview" data-label="POLICE"></div>
+            <div class="apply-row">
+              <a class="btn btn-primary" href="https://discord.gg/a6gvhQ5p2" target="_blank" rel="noopener">Apply Police</a>
+              <button class="btn btn-ghost" onclick="alert('Requirements in detail will be reviewed by the staff on Discord.')">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 2: FBI -->
+        <div class="job-card" aria-label="FBI">
+          <div class="left">
+            <div class="job-title">FBI</div>
+            <div class="job-playtime">Playtime: 60 hours</div>
+            <div class="job-requirements">
+              <div class="req"><span class="dot"></span> Investigation skills</div>
+              <div class="req"><span class="dot"></span> Evidence handling</div>
+              <div class="req"><span class="dot"></span> Advanced radio protocols</div>
+              <div class="req"><span class="dot"></span> Team coordination</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="preview" data-label="FBI"></div>
+            <div class="apply-row">
+              <a class="btn btn-primary" href="https://discord.gg/a6gvhQ5p2" target="_blank" rel="noopener">Apply FBI</a>
+              <button class="btn btn-ghost" onclick="alert('FBI candidates are vetted thoroughly. Prepare your logs.')">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 3: SWAT -->
+        <div class="job-card" aria-label="SWAT">
+          <div class="left">
+            <div class="job-title">SWAT</div>
+            <div class="job-playtime">Playtime: 50 hours</div>
+            <div class="job-requirements">
+              <div class="req"><span class="dot"></span> Tactical operations</div>
+              <div class="req"><span class="dot"></span> Breach & clear basics</div>
+              <div class="req"><span class="dot"></span> Crisis response</div>
+              <div class="req"><span class="dot"></span> Team discipline</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="preview" data-label="SWAT"></div>
+            <div class="apply-row">
+              <a class="btn btn-primary" href="https://discord.gg/a6gvhQ5p2" target="_blank" rel="noopener">Apply SWAT</a>
+              <button class="btn btn-ghost" onclick="alert('SWAT training requires coordination and timing. Check Discord schedule.')">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 4: Snap -->
+        <div class="job-card" aria-label="Snap">
+          <div class="left">
+            <div class="job-title">Snap</div>
+            <div class="job-playtime">Playtime: 20 hours</div>
+            <div class="job-requirements">
+              <div class="req"><span class="dot"></span> Delivery routes</div>
+              <div class="req"><span class="dot"></span> Time management</div>
+              <div class="req"><span class="dot"></span> Customer etiquette</div>
+              <div class="req"><span class="dot"></span> Basic navigation</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="preview" data-label="SNAP"></div>
+            <div class="apply-row">
+              <a class="btn btn-primary" href="https://discord.gg/a6gvhQ5p2" target="_blank" rel="noopener">Apply Snap</a>
+              <button class="btn btn-ghost" onclick="alert('Snap is beginner-friendly with clear tasks and rewards.')">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 5: New Job -->
+        <div class="job-card" aria-label="New Job">
+          <div class="left">
+            <div class="job-title">New Job</div>
+            <div class="job-playtime">Playtime: New</div>
+            <div class="job-requirements">
+              <div class="req"><span class="dot"></span> Coming soon</div>
+              <div class="req"><span class="dot"></span> Join Discord for updates</div>
+              <div class="req"><span class="dot"></span> Community feedback</div>
+              <div class="req"><span class="dot"></span> Pilot program</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="preview" data-label="NEW"></div>
+            <div class="apply-row">
+              <a class="btn btn-primary" href="https://discord.gg/a6gvhQ5p2" target="_blank" rel="noopener">Apply New</a>
+              <button class="btn btn-ghost" onclick="alert('We’ll announce details soon. Stay tuned!')">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra you asked me to add: Medic -->
+        <div class="job-card" aria-label="Medic">
+          <div class="left">
+            <div class="job-title">Medic</div>
+            <div class="job-playtime">Playtime: 25 hours</div>
+            <div class="job-requirements">
+              <div class="req"><span class="dot"></span> First aid basics</div>
+              <div class="req"><span class="dot"></span> Emergency response</div>
+              <div class="req"><span class="dot"></span> Patient triage</div>
+              <div class="req"><span class="dot"></span> Calm under pressure</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="preview" data-label="MEDIC"></div>
+            <div class="apply-row">
+              <a class="btn btn-primary" href="https://discord.gg/a6gvhQ5p2" target="_blank" rel="noopener">Apply Medic</a>
+              <button class="btn btn-ghost" onclick="alert('Medic shifts improve community health. Training provided.')">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra you asked me to add: Engineer -->
+        <div class="job-card" aria-label="Engineer">
+          <div class="left">
+            <div class="job-title">Engineer</div>
+            <div class="job-playtime">Playtime: 35 hours</div>
+            <div class="job-requirements">
+              <div class="req"><span class="dot"></span> Infrastructure maintenance</div>
+              <div class="req"><span class="dot"></span> Tool proficiency</div>
+              <div class="req"><span class="dot"></span> Resource planning</div>
+              <div class="req"><span class="dot"></span> Safety standards</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="preview" data-label="ENGINEER"></div>
+            <div class="apply-row">
+              <a class="btn btn-primary" href="https://discord.gg/a6gvhQ5p2" target="_blank" rel="noopener">Apply Engineer</a>
+              <button class="btn btn-ghost" onclick="alert('Engineers sustain server systems and upgrades.')">Details</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slider-controls">
+        <button class="ctrl" id="prevJob" aria-label="Previous">&#10094;</button>
+        <div class="dots" id="jobDots">
+          <div class="dot active" data-i="0"></div>
+          <div class="dot" data-i="1"></div>
+          <div class="dot" data-i="2"></div>
+          <div class="dot" data-i="3"></div>
+          <div class="dot" data-i="4"></div>
+          <div class="dot" data-i="5"></div>
+          <div class="dot" data-i="6"></div>
+        </div>
+        <button class="ctrl" id="nextJob" aria-label="Next">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- IP reveal + copy -->
+    <div class="ip-wrap">
+      <button class="ip-toggle" id="ipToggle">Show Server IP</button>
+      <div class="ip-panel" id="ipPanel">
+        <div class="ip-line">
+          <span>IP: sv5.tgmc.ir:30059</span>
+          <button class="copy-btn" id="copyIp">Copy</button>
+        </div>
+        <p style="margin-top:8px; color:#cfe9ff;">Click copy to save the IP to your clipboard.</p>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+  </section>
+
+  <!-- EXTRA INFO GRID -->
+  <section class="section" id="more">
+    <h2>Why roles matter</h2>
+    <p class="sub">Each role adds depth to the server experience. Here’s a glimpse of what you gain.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Progression</h3>
+        <p>Climb the role ladder with consistent playtime and good behavior.</p>
+      </div>
+      <div class="card">
+        <h3>Teamwork</h3>
+        <p>Cooperate with teammates for better outcomes and community trust.</p>
+      </div>
+      <div class="card">
+        <h3>Recognition</h3>
+        <p>Stand out with specialty roles and gain access to exclusive channels.</p>
+      </div>
+      <div class="card">
+        <h3>Events</h3>
+        <p>Participate in scheduled drills and role-based challenges.</p>
+      </div>
+      <div class="card">
+        <h3>Rewards</h3>
+        <p>Unlock perks tied to roles through seasonal and special events.</p>
+      </div>
+      <div class="card">
+        <h3>Mentorship</h3>
+        <p>Get mentored by senior members to accelerate learning and impact.</p>
+      </div>
+    </div>
+    <div class="sep"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <h2>سوالات متداول</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>How do I apply for a job?</h4>
+          <button class="btn btn-ghost btn-sm">+</button>
+        </div>
+        <div class="faq-a">
+          Use the slider, pick a role, and click “Apply” to proceed via our Discord.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>Can I change roles later?</h4>
+          <button class="btn btn-ghost btn-sm">+</button>
+        </div>
+        <div class="faq-a">
+          Yes. Speak to staff; we’ll guide you through requirements and transitions.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>How is playtime tracked?</h4>
+          <button class="btn btn-ghost btn-sm">+</button>
+        </div>
+        <div class="faq-a">
+          We check server logs and verify activity history for fairness.
+        </div>
+      </div>
+    </div>
+    <div class="sep"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <h2>تماس و هماهنگی</h2>
+    <p class="sub">For role applications and support, join our Discord.</p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a class="btn btn-primary" href="https://discord.gg/a6gvhQ5p2" target="_blank" rel="noopener" style="background:var(--primary); color:#001b2b; box-shadow:var(--neon);">Discord CraftLand</a>
+      <a class="btn btn-ghost" href="dashboard.html">Back to Dashboard</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h3>CraftLand</h3>
+        <p class="muted">Roles designed for growth, skill, and community.</p>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <p><a href="dashboard.html">Dashboard</a></p>
+        <p><a href="#jobs">Jobs</a></p>
+        <p><a href="https://discord.gg/a6gvhQ5p2" target="_blank">Discord</a></p>
+      </div>
+      <div>
+        <h3>Server</h3>
+        <p class="muted">IP: sv5.tgmc.ir:30059</p>
+      </div>
+    </div>
+    <div class="copy">© CraftLand — Roles, Progression, Community</div>
+  </footer>
+
+  <!-- ===========================
+       SCRIPTS
+  ============================ -->
+  <script>
+  // Job slider
+  (function(){
+    const track = document.getElementById('jobTrack');
+    const prev = document.getElementById('prevJob');
+    const next = document.getElementById('nextJob');
+    const dotsWrap = document.getElementById('jobDots');
+    const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
+    let index = 0;
+    const max = dots.length - 1;
+
+    function update(){
+      track.style.transform = `translateX(-${index*100}%)`;
+      dots.forEach((d,i)=> d.classList.toggle('active', i===index));
+    }
+    prev.addEventListener('click', ()=>{ index = (index - 1 + (max+1)) % (max+1); update(); });
+    next.addEventListener('click', ()=>{ index = (index + 1) % (max+1); update(); });
+    dots.forEach(d=>{
+      d.addEventListener('click', ()=>{
+        index = Number(d.dataset.i)||0; update();
+      });
+    });
+    update();
+  })();
+
+  // IP toggle + copy
+  (function(){
+    const toggle = document.getElementById('ipToggle');
+    const panel = document.getElementById('ipPanel');
+    const copyBtn = document.getElementById('copyIp');
+    const ipText = 'sv5.tgmc.ir:30059';
+
+    toggle.addEventListener('click', ()=>{
+      panel.classList.toggle('open');
+      toggle.textContent = panel.classList.contains('open') ? 'Hide Server IP' : 'Show Server IP';
+    });
+
+    copyBtn.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(ipText);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(()=> copyBtn.textContent = 'Copy', 1200);
+      }catch(e){
+        alert('Copy failed. Please copy manually: ' + ipText);
+      }
+    });
+  })();
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const btn = item.querySelector('.btn-sm');
+    const q = item.querySelector('.faq-q');
+    function toggle(){ item.classList.toggle('open'); }
+    btn.addEventListener('click', toggle);
+    q.addEventListener('click', toggle);
+  });
+
+  // Decorate previews (orbs + beams)
+  document.querySelectorAll('.preview').forEach(p=>{
+    const orb = document.createElement('div');
+    orb.style.position='absolute';
+    orb.style.width='84px'; orb.style.height='84px';
+    orb.style.borderRadius='50%';
+    orb.style.background='radial-gradient(circle at 30% 30%, #00aaff 10%, #004a77 55%, #001b2b 100%)';
+    orb.style.boxShadow='var(--neon)';
+    orb.style.top='50%'; orb.style.left='50%';
+    orb.style.transform='translate(-50%,-50%)';
+    orb.style.animation='orbFloat 6s ease-in-out infinite';
+    const beam = document.createElement('div');
+    beam.style.position='absolute';
+    beam.style.left='0'; beam.style.right='0'; beam.style.bottom='12px'; beam.style.height='6px';
+    beam.style.background='linear-gradient(90deg, transparent, rgba(0,170,255,.8), transparent)';
+    beam.style.filter='blur(3px)';
+    beam.style.animation='beamPulse 3s ease-in-out infinite';
+    p.appendChild(orb); p.appendChild(beam);
+  });
+
+  // Section entrance animations
+  (function(){
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.style.transition = 'transform .6s ease, opacity .6s ease, filter .6s ease';
+          entry.target.style.transform = 'translateY(0px)';
+          entry.target.style.opacity = '1';
+          entry.target.style.filter = 'blur(0px)';
+        }
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.section, .job-slider, .grid, .faq-item, .footer').forEach(el=>{
+      el.style.transform = 'translateY(18px)';
+      el.style.opacity = '.0';
+      el.style.filter = 'blur(6px)';
+      observer.observe(el);
+    });
+  })();
+  </script>
+
+  <!-- ===========================
+       EXTRA ANIMATION KEYFRAMES
+  ============================ -->
+  <style>
+  @keyframes orbFloat{
+    0%{ transform: translate(-50%,-50%) scale(1); }
+    50%{ transform: translate(calc(-50% - 5%), calc(-50% - 6%)) scale(1.08); }
+    100%{ transform: translate(-50%,-50%) scale(1); }
+  }
+  @keyframes beamPulse{
+    0%{ opacity:.3; }
+    50%{ opacity:.85; }
+    100%{ opacity:.3; }
+  }
+
+  /* Decorative gradient stripe */
+  .dec-stripe{
+    height:8px;
+    background: linear-gradient(90deg, #00aaff, #00ffcc, #ffcc00, #00aaff);
+    background-size: 300% 100%;
+    animation: stripeMove 10s linear infinite;
+    margin: 0 0 20px 0;
+  }
+  @keyframes stripeMove{
+    0%{ background-position: 0% 0; }
+    50%{ background-position: 100% 0; }
+    100%{ background-position: 0% 0; }
+  }
+  </style>
+
+  <!-- Decorative stripe instances -->
+  <div class="dec-stripe" aria-hidden="true"></div>
+
+</body>
+</html>

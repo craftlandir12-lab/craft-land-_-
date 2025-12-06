@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>CraftLand - ورود</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background: linear-gradient(to right, #000033, #000066);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            overflow: hidden;
+        }
+        /* لوگوی CL بزرگ آبی */
+        .background-cl {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            font-size: 200px;
+            font-weight: bold;
+            color: rgba(0,150,255,0.1);
+            transform: translate(-50%, -50%);
+            animation: rotateCL 15s linear infinite, splitCL 5s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+        @keyframes rotateCL {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        @keyframes splitCL {
+            0% { letter-spacing: 0px; }
+            50% { letter-spacing: 20px; }
+            100% { letter-spacing: 0px; }
+        }
+        .login-box {
+            background: black;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,150,255,0.4);
+            width: 300px;
+            text-align: center;
+            z-index: 1;
+        }
+        h1 {
+            color: #00aaff;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background: #222;
+            color: white;
+        }
+        input::placeholder {
+            color: #aaa;
+        }
+        button {
+            width: 95%;
+            padding: 10px;
+            background: #00aaff;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #0088cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-cl">CL</div>
+    <div class="login-box">
+        <h1>CRAFT LAND</h1>
+        <form id="loginForm">
+            <input type="text" id="phone" placeholder="شماره تلفن" required>
+            <input type="password" id="password" placeholder="رمز عبور" required>
+            <button type="submit">ورود</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const password = document.getElementById("password").value;
+
+            // اگر رمز ذخیره نشده بود → اولین بار ذخیره کن
+            if (!localStorage.getItem("savedPassword")) {
+                localStorage.setItem("savedPassword", password);
+                window.location.href = "dashboard.html";
+            } else {
+                // اگر رمز ذخیره شده هست → بررسی کن
+                const savedPassword = localStorage.getItem("savedPassword");
+                if (password === savedPassword) {
+                    window.location.href = "dashboard.html";
+                } else {
+                    alert("رمز اشتباه است ❌");
+                }
+            }
+        });
+    </script>
+</body>
+</html>
